@@ -11,19 +11,18 @@ export async function GET() {
     const db = await getDatabase();
 
     const result = db.exec(`
-      SELECT
-        COUNT(*) AS total,
-        SUM(liked_user) AS likes_received
+      SELECT COUNT(*) AS total
       FROM profiles
     `);
 
-    const values = result[0]?.values[0] ?? [0, 0];
+    const totalProfiles = Number(
+      result[0]?.values[0]?.[0] ?? 0
+    );
 
     return NextResponse.json({
       success: true,
       message: "Database initialized successfully.",
-      totalProfiles: Number(values[0]),
-      profilesWhoLikedUser: Number(values[1]),
+      totalProfiles,
     });
   } catch (error) {
     console.error("Database initialization failed:", error);
